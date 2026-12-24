@@ -37,30 +37,42 @@
 })();
 (()=>{
  const form=document.getElementById('access-form'), status=document.getElementById('form-status');
- const dialog=document.getElementById('access-dialog');
  const submit=form.querySelector('button[type="submit"]'), label=submit.querySelector('.access-submit-text');
  let pending=false;
  function message(text,state){status.textContent=text;status.dataset.state=state;}
- function unlock(){
-  pending=false;submit.disabled=false;form.removeAttribute('aria-busy');label.textContent='Жду запуска';
- }
- form.addEventListener('submit',e=>{
-  if(pending||!form.reportValidity()||form.elements._honey.value){e.preventDefault();return;}
-  form.elements.email.value=form.elements.email.value.trim();
-  if(!form.reportValidity()){e.preventDefault();return;}
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(pending||!form.reportValidity())return;
+  const email=form.elements.email.value.trim();
+  if(!email||form.elements._honey.value)return;
+  const data=Object.fromEntries(new FormData(form));
+  data.email=email;
   pending=true;submit.disabled=true;form.setAttribute('aria-busy','true');
   label.textContent='Отправляем…';message('','');
-  // Let the browser submit the form normally. FormSubmit redirects to _next
-  // only on its successful submission flow. No guess based on a network timeout.
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),25000);
+  try{
+   const response=await fetch(form.dataset.ajaxEndpoint,{
+    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(data),signal:controller.signal
+   });
+   if(response.status>=400&&response.status<500&&response.status!==408){
+    message('Не удалось отправить заявку. Попробуй чуть позже.','error');
+    return;
+   }
+   const result=await response.json();
+   if(response.ok&&(result.success===false||result.success==='false')){
+    message('Не удалось отправить заявку. Попробуй чуть позже.','error');
+    return;
+   }
+   if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Unconfirmed');
+   // The provider confirms receipt, not delivery to the mailbox.
+   form.reset();
+   message('Спасибо! Заявка принята. Мы напишем тебе, когда будет доступна бета-версия.','success');
+  }catch{
+   message('Спасибо за интерес к БЛОКИ! Подтверждение пока не получено. Если заявка принята, мы пришлём приглашение на почту.','unconfirmed');
+  }finally{
+   clearTimeout(timer);pending=false;submit.disabled=false;form.removeAttribute('aria-busy');label.textContent='Жду запуска';
+  }
  });
- window.addEventListener('pageshow',unlock);
- const url=new URL(location.href);
- if(url.searchParams.get('application')==='accepted'){
-  url.searchParams.delete('application');
-  history.replaceState(history.state,'',url.pathname+url.search+url.hash);
-  form.reset();
-  message('Спасибо! Заявка принята. Мы напишем тебе, когда будет доступна бета-версия.','success');
-  if(!dialog.open)dialog.showModal();
- }
- dialog.addEventListener('close',()=>{if(!pending)message('','');});
 })();
