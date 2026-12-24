@@ -1,4 +1,4 @@
-document.documentElement.style.setProperty('--zoom',Math.min(1,document.documentElement.clientWidth/1920));window.addEventListener('resize',()=>document.documentElement.style.setProperty('--zoom',Math.min(1,document.documentElement.clientWidth/1920)));const dialog=document.getElementById('access-dialog');document.querySelectorAll('[data-open-form]').forEach(b=>b.onclick=()=>dialog.showModal());dialog.querySelector('.close').onclick=()=>dialog.close();document.getElementById('access-form').onsubmit=e=>{e.preventDefault();document.getElementById('form-status').textContent='Демо: данные не отправлены.'};
+document.documentElement.style.setProperty('--zoom',Math.min(1,document.documentElement.clientWidth/1920));window.addEventListener('resize',()=>document.documentElement.style.setProperty('--zoom',Math.min(1,document.documentElement.clientWidth/1920)));const dialog=document.getElementById('access-dialog');document.querySelectorAll('[data-open-form]').forEach(b=>b.onclick=()=>dialog.showModal());dialog.querySelector('.close').onclick=()=>dialog.close();
 (function(){
 const hero=document.querySelector('.hero-redesigned');if(!hero)return;
 const subtitle=hero.querySelector('.hero-subtitle'), subtitleText=subtitle.querySelector('span');
@@ -13,7 +13,12 @@ hero.querySelectorAll('.hero-character').forEach(button=>{
  shape.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen'){hovered=true;update();}});
  shape.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen'){hovered=false;update();}});
  button.addEventListener('click',()=>play());
- button.addEventListener('focus',()=>{if(button.matches(':focus-visible')){focused=true;update();}});
+ button.addEventListener('pointerdown',e=>{
+  button.classList.toggle('touch-activated',e.pointerType==='touch');
+  if(e.pointerType==='touch'){focused=false;hovered=false;update();}
+ });
+ button.addEventListener('keydown',()=>button.classList.remove('touch-activated'));
+ button.addEventListener('focus',()=>{if(button.matches(':focus-visible')&&!button.classList.contains('touch-activated')){focused=true;update();}});
  button.addEventListener('blur',()=>{focused=false;update();});
  video.addEventListener('ended',()=>{video.currentTime=0;});
 });

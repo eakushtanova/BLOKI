@@ -1,0 +1,29 @@
+/* Form uses the identical icon pair, shape and colours as the main CTA. */
+#access-dialog .access-data-note {font-size:12px;line-height:1.55;color:var(--muted)}
+#access-dialog .access-data-note a {text-underline-offset:2px}
+#access-dialog .cta {width:fit-content;max-width:100%;justify-self:center;justify-content:center;gap:12px;padding:8px 10px 8px 23px;min-height:54px;font-size:15px;white-space:nowrap}
+#access-dialog .cta-arrow{width:38px;height:38px;aspect-ratio:1;flex:0 0 38px;position:relative;display:grid;place-items:center;overflow:visible}
+#access-dialog .cta-arrow>img:first-child{width:100%;height:100%;max-width:none;object-fit:contain;transform:none}
+#access-dialog .cta-arrow>img.arrow{width:10.596px;height:10.596px;max-width:none;object-fit:contain;transform:none;position:absolute;inset:auto}
+#access-dialog .cta:disabled{opacity:.68}
+#access-dialog #form-status:empty{display:none}
+#access-dialog #form-status{font-size:14px;line-height:1.45;color:var(--green)}
+#access-dialog #form-status[data-state="error"]{color:#8e3232}
+#access-dialog input[name="_honey"]{display:none!important}
+#analytics-notice[hidden]{display:none!important}
+.analytics-notice{position:fixed;z-index:1000;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(760px,calc(100% - 32px));display:flex;align-items:center;gap:24px;padding:20px 24px;border:1px solid #d6e5d7;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 6px 32px #18644018;font:14px/1.5 'BLOKI Open Sans',sans-serif}
+.analytics-copy{min-width:0;flex:1}
+.analytics-copy strong{display:block;color:var(--green);font:700 19px/1.3 'BLOKI Comfortaa',sans-serif;margin-bottom:5px}
+.analytics-copy p{margin:0;color:var(--muted)}
+.analytics-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.analytics-actions button{border:1px solid var(--green);border-radius:100px;padding:11px 16px;background:transparent;color:var(--green);font:600 14px/1.2 'BLOKI Open Sans',sans-serif;min-height:44px}
+.analytics-actions #analytics-accept{background:var(--green);color:var(--bg)}
+.analytics-actions button:focus-visible{outline:2px solid #b6cf92;outline-offset:3px}
+.analytics-settings{display:block;margin-top:3px;padding:0;background:none;border:0;color:var(--muted);font:inherit;font-size:.7em;text-align:left;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:899px){
+ .analytics-notice{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);padding:17px;gap:12px;flex-direction:column;align-items:stretch;font-size:13px;border-radius:19px}
+ .analytics-copy strong{font-size:17px}
+ .analytics-actions{justify-content:flex-end}
+ .analytics-settings{font-size:12px}
+ #access-dialog .cta{padding-left:17px}
+}
