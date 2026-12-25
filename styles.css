@@ -759,3 +759,53 @@ video[data-still-video].video-playing{opacity:1}
 @media (hover:none) and (pointer:coarse){
  #hero .hero-character:focus-visible .hero-hit path{stroke:none}
 }
+
+/* Blocks 4 and 7: the still is the video's own first frame, so starting it never shifts the picture. */
+#complex .complex-photo.hover-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.site .hover-photo>.hover-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.site .hover-photo>.hover-video.is-ready{opacity:1}
+
+/* Block 5: optical alignment of the title stems with the text and button below. */
+#app>.heading{margin-left:-.075em}
+
+/* Footer: green capsule with brand, social links and the project link. */
+#footer .footer-bar{position:absolute;left:82px;right:82px;top:40px;height:177px;padding:0 74px;border-radius:100px;background:var(--green);color:var(--bg)}
+#footer .footer-brand{position:absolute;left:74px;top:50%;transform:translateY(-50%)}
+#footer .footer-brand-logo{width:142px;height:auto}
+#footer .footer-copy{margin:9px 0 0;color:var(--bg);font-size:26px;line-height:1.35;white-space:nowrap}
+#footer .footer-social{position:absolute;top:50%;transform:translate(-50%,-50%);left:calc(50% + 218px);display:flex;align-items:center;gap:34px}
+#footer .footer-social-link{display:grid;place-items:center;width:80px;height:80px;border-radius:50%}
+#footer .footer-social-link img{width:57px;height:57px;object-fit:contain}
+#footer .footer-link{position:absolute;right:74px;top:50%;transform:translateY(-50%);color:var(--bg);font-size:34px;line-height:1.35;white-space:nowrap}
+#footer .footer-link a{gap:16px}
+#footer .footer-link img{width:22px;height:22px}
+#footer .footer-bar a:focus-visible{outline-color:var(--bg)}
+#footer .analytics-settings{margin:7px 0 0;font-size:18px;line-height:1.35;color:var(--bg);opacity:.75}
+#footer .analytics-settings:focus-visible{outline-color:var(--bg);opacity:1}
+/* On the green capsule the cursor takes the light colour, as on the main buttons. */
+@media (hover:hover) and (pointer:fine){
+ #footer .footer-bar,#footer .footer-bar *{cursor:url("assets/images/images-03.png") 14 14,pointer}
+ #footer .analytics-settings:hover{opacity:1}
+}
+@media(max-width:899px){
+ #app>.heading{margin-left:-.045em}
+ #footer{border-top:0;padding-top:0;gap:12px}
+ #footer .footer-bar{position:relative;left:auto;right:auto;top:auto;height:auto;padding:26px 26px 24px;border-radius:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 12px}
+ #footer .footer-brand,#footer .footer-social,#footer .footer-link{position:static;transform:none}
+ #footer .footer-brand{flex:1 0 100%}
+ #footer .footer-brand-logo{width:92px}
+ #footer .footer-copy{margin:8px 0 0;font-size:13px;line-height:1.5;white-space:normal}
+ #footer .footer-social{gap:4px;margin-left:-8px}
+ #footer .footer-social-link{width:46px;height:46px}
+ #footer .footer-social-link img{width:30px;height:30px}
+ #footer .footer-link{align-self:center;font-size:16px}
+ #footer .footer-link a{gap:8px;min-height:44px}
+ #footer .footer-link img{width:12px;height:12px}
+ #footer .analytics-settings{margin:4px 0 0;padding:6px 0;font-size:12px}
+}
+
+/* Mobile rhythm: more air before "Изучение сложных эмоций", the final block sits closer to the footer. */
+@media(max-width:899px){
+ .site>.section#situations{margin-block-end:calc(clamp(24px,4svh,42px) + 44px)}
+ .site>.section#final{min-height:80vh;min-height:80svh}
+}
